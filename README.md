@@ -1,4 +1,6 @@
-# NTUST Moodle Course Material Sync
+# NTUST Moodle Download
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A lightweight batch synchronization tool for downloading course materials from NTUST's Moodle platform (`moodle2.ntust.edu.tw`).
 
@@ -16,6 +18,7 @@ A lightweight batch synchronization tool for downloading course materials from N
 - `.env`: Local settings. Git ignores this file and the protected Windows cookie cache. Keep both private.
 - `.env.example`: Environment variable template.
 - `requirements.txt`: Python package dependencies.
+- `LICENSE`: MIT License.
 
 ## Quick Start
 
@@ -43,8 +46,8 @@ Before replacing an existing history during recovery or `--force`, the tool keep
 ## Using on Another Computer
 
 ```powershell
-git clone https://github.com/CH-liao/ntust-moodle-sync.git
-cd ntust-moodle-sync
+git clone https://github.com/CH-liao/ntust-moodle-download.git
+cd ntust-moodle-download
 ```
 
 Then double-click `run.bat` and paste your `MoodleSession` cookie when prompted.
@@ -58,3 +61,7 @@ Then double-click `run.bat` and paste your `MoodleSession` cookie when prompted.
 - New interactive cookies are protected by Windows DPAPI for the current user in `.env.session.dpapi`. If protection is unavailable, on other operating systems, or during a dry run, newly entered cookies stay in memory for that run only. Existing `.env` cookie values are still read and are not automatically rewritten. An explicit `MOODLE_SESSION` environment variable can also be used when the file has no real cookie.
 - Use `DOWNLOAD_DIR` to choose a private location if your Desktop is shared or synced. The local history includes course and file names. Existing URL keys remain readable. New entries store a fingerprint instead of the full URL.
 - Downloads and redirects are limited to HTTPS on `moodle2.ntust.edu.tw`. The default per-file limit is 512 MiB. Set `MAX_FILE_SIZE_MB` to a positive integer to adjust it.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
